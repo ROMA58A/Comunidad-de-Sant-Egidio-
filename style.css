@@ -1,0 +1,593 @@
+/* ============================================== */
+/* ===== 1. CONFIGURACIÓN GLOBAL Y MODO OSCURO ===== */
+/* ============================================== */
+:root {
+    --primary-color: #005a9c;
+    --primary-color-gradient: #007bff;
+    --secondary-color: #fca311;
+    
+    /* Paleta Modo Claro */
+    --bg-color: #ffffff;
+    --bg-light-color: #f4f4f4;
+    --card-bg-color: #ffffff;
+    --text-color: #333333;
+    --heading-color: #005a9c;
+    --border-color: #ccc;
+    --header-bg: rgba(255, 255, 255, 0.7);
+    --footer-bg: #333333;
+    --footer-text: #f4f4f4;
+    --impact-bg-color: var(--primary-color); /* Fondo de la sección de impacto */
+    --map-border: #ccc;
+}
+
+body.dark-mode {
+    /* Paleta Modo Oscuro */
+    --bg-color: #121212;
+    --bg-light-color: #1a1a1a;
+    --card-bg-color: #242424;
+    --text-color: #e0e0e0;
+    --heading-color: #4dabf7; 
+    --border-color: #555;
+    --header-bg: rgba(18, 18, 18, 0.7);
+    --footer-bg: #1a1a1a;
+    --footer-text: #aaa;
+    --impact-bg-color: #1a1a1a; /* Fondo de impacto en modo oscuro */
+    --map-border: #555;
+
+    --primary-color: #4dabf7; 
+    --primary-color-gradient: #38b6ff;
+}
+
+/* --- Reseteo Básico --- */
+body, html { margin: 0; padding: 0; scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+h1, h2, h3, h4 {
+    font-family: var(--font-headings);
+    color: var(--heading-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+h2 { 
+    font-size: 2.5rem; 
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-color-gradient));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+h3 { font-size: 1.5rem; }
+p { margin-bottom: 1rem; transition: color 0.3s ease; }
+a { color: var(--primary-color); text-decoration: none; transition: color 0.3s ease; }
+.bg-light { background-color: var(--bg-light-color); transition: background-color 0.3s ease; }
+.content-section { padding: 80px 0; transition: background-color 0.3s ease; }
+.lead { font-size: 1.25rem; font-weight: 300; text-align: center; margin-bottom: 2.5rem; }
+.content-section > .container > h2,
+.content-section > .container > .lead { text-align: center; }
+
+/* ============================================== */
+/* ===== 2. BOTONES Y CONTROLES ===== */
+/* ============================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: var(--font-body);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.btn-primary { background-color: var(--primary-color); color: var(--white); border-color: var(--primary-color); }
+.btn-primary:hover { background-color: var(--heading-color); border-color: var(--heading-color); transform: translateY(-2px); }
+.btn-secondary { background-color: transparent; color: var(--primary-color); border-color: var(--primary-color); }
+.btn-secondary:hover { background-color: var(--primary-color); color: var(--white); transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+/* ============================================== */
+/* ===== 3. HEADER "FROSTED GLASS" Y NAVEGACIÓN ===== */
+/* ============================================== */
+.main-header {
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; top: 0; z-index: 1000; padding: 15px 0;
+    transition: background-color 0.3s ease;
+}
+.main-header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-headings); font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+.logo-sub { font-size: 1rem; font-weight: 400; color: var(--text-color); }
+.nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+.nav-links li { margin-left: 30px; }
+.nav-links a { font-weight: 700; font-size: 0.95rem; color: var(--text-color); transition: color 0.3s ease; text-transform: uppercase; }
+.nav-links a:hover { color: var(--primary-color); }
+
+/* --- Interruptor Modo Oscuro --- */
+.theme-switch-wrapper { display: flex; align-items: center; margin-left: 20px; }
+.theme-switch-wrapper .sun-icon, .theme-switch-wrapper .moon-icon { font-size: 1.1rem; transition: color 0.3s ease; }
+.theme-switch-wrapper .sun-icon { color: #f39c12; margin-right: 8px; }
+.theme-switch-wrapper .moon-icon { color: #bdc3c7; margin-left: 8px; }
+body.dark-mode .moon-icon { color: #f1c40f; }
+.theme-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(20px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+.mobile-nav-toggle { display: none; font-size: 2rem; background: none; border: none; cursor: pointer; color: var(--primary-color); }
+
+/* ============================================== */
+/* ===== 4. SECCIONES DEL CONTENIDO ===== */
+/* ============================================== */
+
+/* --- Hero --- */
+.hero {
+  /* 1. Posicionamiento relativo para la superposición */
+  position: relative; 
+  
+  /* 2. Usa 'svh' (Small Viewport Height) en lugar de 'vh'.
+     'svh' se ajusta mejor a los navegadores móviles 
+     cuando aparecen/desaparecen las barras de navegación.
+  */
+  height: 80svh; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  
+  /* Asegúrate de poner tu imagen aquí */
+  background-image: url('banner.jpg'); /* ¡Cambia esta URL! */
+  background-size: cover;
+  background-position: center;
+  
+  /* Tu 'background-attachment: fixed' (efecto parallax) está bien, 
+    pero ten en cuenta que puede consumir más recursos 
+    y causar problemas de accesibilidad en algunos usuarios.
+  */
+  background-attachment: fixed;
+
+  /* 3. 'isolation: isolate' crea un nuevo contexto de apilamiento.
+    Esto asegura que nuestro 'z-index: 1' en el contenido
+    funcione correctamente sin interferir con el resto de la página.
+  */
+  isolation: isolate;
+}
+
+/* 4. LA MEJORA MÁS IMPORTANTE: La superposición.
+  Usamos un pseudo-elemento ::before para crear una capa
+  entre la imagen de fondo y el contenido de texto.
+*/
+.hero::before {
+  content: '';
+  position: absolute;
+  /* 'inset: 0' es un atajo para top/bottom/left/right: 0 */
+  inset: 0; 
+  background-color: var(--hero-overlay-color);
+  
+  /* Se asegura de que la superposición esté detrás del contenido */
+  z-index: -1; 
+}
+
+/* --- Contenido del Hero (Mejorado) --- */
+.hero-content {
+  padding: 0 1rem; /* Añade padding para que no toque los bordes en móviles */
+}
+
+.hero-content h1 {
+  /* 5. Tipografía Responsiva con clamp().
+    Sintaxis: clamp(MIN_SIZE, PREFERRED_SIZE, MAX_SIZE)
+    El tamaño de fuente se reducirá en pantallas pequeñas 
+    y dejará de crecer en pantallas grandes.
+  */
+  font-size: clamp(2.5rem, 5vw + 1rem, 3.8rem);
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Sombra sutil para más "pop" */
+}
+
+.hero-content p {
+  /* 5. Tipografía Responsiva también para el párrafo */
+  font-size: clamp(1.1rem, 2vw + 0.5rem, 1.5rem);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  color: var(--white);
+  
+  /* 6. Mejora de legibilidad: limita el ancho del texto */
+  max-width: 60ch; /* 'ch' = ancho de 60 caracteres */
+  margin-inline: auto; /* Centra el párrafo si es más estrecho */
+}
+
+/* --- Estilos para el nuevo Botón (CTA) --- */
+.cta-button {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 5px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05); /* Efecto de "levantarse" */
+  background-color: var(--primary-hover);
+}
+/* --- Info Grid (Pilares, Programas, Ayudar) --- */
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 3rem; }
+.info-card {
+    background-color: var(--card-bg-color);
+    padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+body.dark-mode .info-card { box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.info-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.info-icon { font-size: 3.5rem; color: var(--primary-color); margin-bottom: 1.5rem; display: inline-block; }
+.info-card h3 { margin-bottom: 1rem; }
+.info-card .btn { margin-top: 1rem; }
+
+/* --- Feature Section (Escuela de la Paz) --- */
+.feature-section .container { display: flex; align-items: center; gap: 50px; }
+.feature-content { flex: 1; }
+.feature-image { flex: 1; text-align: center; }
+.feature-image img { width: 100%; max-width: 500px; height: auto; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+.feature-image img:hover { transform: scale(1.03); }
+.feature-content .btn { margin-top: 1rem; }
+
+/* ===== SECCIÓN DE IMPACTO (CONTADOR) ===== */
+.impact-section {
+    background-color: var(--impact-bg-color);
+    transition: background-color 0.3s ease;
+}
+.impact-section h2 {
+    color: var(--white);
+    background: none; /* Sobrescribir el gradiente */
+    -webkit-background-clip: unset;
+    background-clip: unset;
+}
+body.dark-mode .impact-section h2 {
+    color: var(--white); /* Mantener blanco en modo oscuro */
+}
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 3rem;
+}
+.impact-card {
+    text-align: center;
+    color: var(--white);
+}
+.impact-card .info-icon {
+    color: var(--white);
+    opacity: 0.8;
+}
+.impact-number {
+    font-family: var(--font-headings);
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    color: var(--white);
+}
+.impact-label {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--white);
+    opacity: 0.9;
+}
+body.dark-mode .impact-card {
+    color: var(--text-color);
+}
+body.dark-mode .impact-card .info-icon {
+    color: var(--primary-color); opacity: 1;
+}
+body.dark-mode .impact-number {
+    color: var(--primary-color);
+}
+body.dark-mode .impact-label {
+    color: var(--text-color); opacity: 0.9;
+}
+
+/* --- Testimonios (Carrusel) --- */
+.testimonial-slider { width: 100%; padding: 20px 0 50px 0; }
+.testimonial-slider .swiper-slide { padding: 10px; box-sizing: border-box; }
+.testimonial-card {
+    background-color: var(--card-bg-color);
+    padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary-color);
+    margin: 0; height: 100%; box-sizing: border-box; transition: all 0.3s ease;
+}
+.testimonial-card p { font-style: italic; font-size: 1.1rem; margin-bottom: 1rem; }
+.testimonial-card footer { font-weight: bold; color: var(--primary-color); }
+.swiper-pagination-bullet { background-color: var(--text-color); opacity: 0.5; }
+.swiper-pagination-bullet-active { background-color: var(--primary-color); opacity: 1; }
+
+/* --- Noticias --- */
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 3rem; }
+.news-card {
+    background-color: var(--card-bg-color);
+    border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden; transition: all 0.3s ease;
+}
+.news-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.news-card img { width: 100%; height: 250px; object-fit: cover; display: block; }
+.news-card-content { padding: 25px; }
+
+/* --- Galería --- */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 3rem; }
+.gallery-item {
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gallery-item:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.gallery-item img { width: 100%; height: 220px; object-fit: cover; display: block; cursor: zoom-in; }
+
+/* ============================================== */
+/* ===== 5. SECCIÓN DE CONTACTO + MAPA ===== */
+/* ============================================== */
+.contact-section {
+    background-color: var(--bg-light-color);
+}
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas: formulario y mapa */
+    gap: 40px;
+    align-items: flex-start; /* Alinea los elementos al inicio */
+    margin-top: 3rem;
+}
+.form-container {
+    width: 100%;
+}
+.map-container {
+    width: 100%;
+    height: 100%;
+    min-height: 450px; /* Asegura una altura mínima para el mapa */
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--map-border);
+}
+.map-container iframe {
+    filter: var(--map-filter); /* Permite invertir el mapa en modo oscuro */
+}
+/* Filtro para el mapa en modo oscuro (opcional, pero se ve muy pro) */
+body.dark-mode .map-container iframe {
+    filter: invert(100%) grayscale(80%);
+}
+
+/* --- Formulario de Contacto --- */
+.contact-form {
+    width: 100%;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: var(--bg-color); /* Fondo blanco (o gris oscuro en dark mode) */
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color-gradient);
+}
+.contact-form .btn {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 15px;
+}
+
+/* ============================================== */
+/* ===== 6. FOOTER Y BOTÓN "VOLVER ARRIBA" ===== */
+/* ============================================== */
+.main-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 40px 0;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.social-links {
+    margin-bottom: 20px;
+}
+.social-links a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+.social-links a:hover {
+    color: var(--primary-color);
+}
+.footer-contact {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+.footer-contact p {
+    margin: 5px 0;
+    color: var(--footer-text);
+}
+.footer-copy {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* --- Botón Volver Arriba --- */
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    font-size: 1rem;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.back-to-top.active {
+    opacity: 1;
+    visibility: visible;
+}
+.back-to-top:hover {
+    background-color: var(--heading-color);
+    transform: translateY(-3px);
+    color: var(--white);
+}
+
+/* ============================================== */
+/* ===== 7. DISEÑO RESPONSIVE (MÓVIL) ===== */
+/* ============================================== */
+@media (max-width: 992px) {
+    h2 { font-size: 2.2rem; }
+    
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .feature-section .container {
+        flex-direction: column;
+    }
+    .feature-image {
+        margin-top: 2rem;
+    }
+    .impact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+    .news-card img {
+        height: 300px;
+    }
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .testimonial-slider {
+        padding: 20px 0 50px 0;
+    }
+    .contact-wrapper {
+        grid-template-columns: 1fr; /* Apila el formulario y el mapa */
+    }
+    .map-container {
+        min-height: 300px; /* Reduce la altura del mapa en tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .container { width: 95%; }
+
+    /* --- Menú móvil --- */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 75px; 
+        left: 0;
+        background-color: var(--card-bg-color); /* Usar color de tarjeta para modo oscuro */
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-links li {
+        margin: 0;
+        text-align: center;
+    }
+    .nav-links a {
+        display: block;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .mobile-nav-toggle {
+        display: block; 
+    }
+    /* Mover interruptor de tema al lado del menú hamburguesa */
+    .theme-switch-wrapper {
+        margin-left: auto;
+        margin-right: 20px;
+    }
+    .main-nav {
+        display: none; /* Ocultar nav de escritorio */
+    }
+    .nav-links.active {
+        display: flex; /* Mostrar nav móvil */
+    }
+
+    /* --- Secciones en móvil --- */
+    .hero { height: 70vh; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content p { font-size: 1.2rem; }
+    
+    .info-grid {
+        grid-template-columns: 1fr; /* 1 columna */
+    }
+    .impact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    .impact-number {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery-item img {
+        height: 250px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .testimonial-slider {
+        padding: 10px 0 50px 0;
+    }
+}
+
